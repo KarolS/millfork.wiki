@@ -1,0 +1,1 @@
+In order to not tie the project to Github, all the documentation is available in the docs directory, or as a page automatically generated from the docs directory: https://karols.github.io/millfork/
