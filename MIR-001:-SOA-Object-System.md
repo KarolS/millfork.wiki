@@ -130,7 +130,7 @@ Note that a non-singular hierarchy doesn't necessarily need identifiers.
 
 If the hierarchy needs any kind of identifiers, but doesn't need particularly either compact or fast identifiers, then compact identifiers are chosen. If the hierarchy needs both compact and fast identifiers, then the `typeid` field contains compact identifiers and a translation table is created that translates them to fast identifiers during type checks.
 
-A hierarchy that uses identifiers can contain maximum of 255 concrete classes. Fast identifiers are more limiting, so they may fail to compile at even lower class counts. This is due to the fact that compact identifiers are consecutive byte values, starting from 1 (unless overridden), while fast identifiers are bitmasks (see: _Near Optimal Hierarchical Encoding of Types_ by A. Krall, J. Vitek & R.N. Horspool, 1997)
+A hierarchy that uses identifiers can contain maximum of 255 concrete classes. Fast identifiers are more limiting, so they may fail to compile at even lower class counts. This is due to the fact that compact identifiers are consecutive (unless overridden) byte values, starting from 1, while fast identifiers are bitmasks (see: _Near Optimal Hierarchical Encoding of Types_ by A. Krall, J. Vitek & R.N. Horspool, 1997)
 
 A runtime typecheck if `x` points to an object of type `T` in hierarchy `H` may be implemented as follows:
 
