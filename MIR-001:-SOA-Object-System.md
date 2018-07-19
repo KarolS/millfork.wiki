@@ -35,7 +35,7 @@ Indexing into those arrays will use the handle minus 1, so using a null handle m
 
 You can refer to pool elements by the indexing operator:
 
-    p = triangle[0] // equivalent to p = point(1)
+    p = triangle[0] // equivalent to p = Point(1)
 
 You can create a one-object pool that will give you simpler syntax later
 
