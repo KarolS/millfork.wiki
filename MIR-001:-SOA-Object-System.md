@@ -15,10 +15,20 @@ Every **class** contains **fields**. For now, the limitation is to byte-sized an
 
 Objects are referred to by 8-bit **handles**. A handle of value 0 is considered a **null handle** and doesn't point to any object:
 
-    Point p
+    Point p      // declaring a variable holding a handle to a point
     p = null     // p is physically now 0
     p = Point(0) // the same
     p = 0        // won't compile, a byte is not a point
+
+All handles are implicitly convertible to a type `handle`, but not the other way around. `null` is of its own, inexpressible type that is implicitly convertible to all handle types.
+
+    handle h
+    h = p         // ok
+    h = null      // ok
+    p = h         // won't compile
+    p = Point(h)  // explicit casting makes it compile
+
+If a variable holds the null handle, then casting it will yield a valid null handle (since it's zeroes all around).
 
 Actual objects live in **pools**. All pools are fixed-size. All pools join together into one common pool (called a **universe**), of maximum size 255. A single pool can be considered a slice of the universe. The order of pools in a universe is undefined. A universe is implemented as a collection of arrays, called **field arrays**, each for every field of the object. Word-sized fields are split between high and low bytes. The layout those arrays in memory is undefined. Examples below use some concrete pool layout for illustration purposes.
 
@@ -27,6 +37,8 @@ Actual objects live in **pools**. All pools are fixed-size. All pools join toget
     // effectively, it's the same as:
     // const byte triangle$offset = 1
     // const byte quad$offset = 4
+    // const byte triangle.size = 3
+    // const byte quad.size = 4
     // array Point$x$hi [7]
     // array Point$x$lo [7]
     // array Point$y [7]
@@ -68,7 +80,7 @@ Classes can inherit from each other. This is an `is-a` relationship. A class can
     class RecolourableSprite (Sprite, Recolourable) { }
     // RecolourableSprite has only one field called `colour`
 
-A graph where all the vertices are classes and all the edges are parent-child relationships is called the class graph. The class graph can be split into one or more connected components. Each of those components is called a class **hierarchy**. Each hierarchy has to have exactly one base class (one class with no superclasses), called a **root class**. In the example above, that class is `Object`. The name of the hierarchy is the same as the name of the root class.
+A graph where all the vertices are classes and all the edges are parent-child relationships is called the class graph. The class graph can be split into one or more connected components. Each of those components is called a class **hierarchy**. Each hierarchy has to have exactly one base class (one class with no superclasses), called a **root class**. In the example above, that class is `Object`. The name of the hierarchy is the same as the name of the root class, although in case of automatically generated hierarchy-wide functions, a name of any class in the hierarchy will work (so `Object.delete`, `Background.delete` and `Sprite.delete` are all aliases for the same function)
 
 All fields in the hierarchy have to have unique names. If you want to use a field with the same name and the same type in two different unrelated classes, consider creating an abstract class with just that field and inheriting from it. If you want to use a field with the same name but a different type, it's not allowed at all.
 
@@ -101,7 +113,7 @@ The compiler tries to order the pools in the universe so that the field arrays a
 
 ## Type identifiers
 
-Each object may have a **type identifier**. A type identifier is an 8-bit number that identifies the actual runtime class of the object. The value 0 is reserved for uninitialized objects and means that they can be recycled. Abstract classes don't have type identifiers.
+Each object may have a **type identifier**. A type identifier is an 8-bit number that identifies the actual runtime class of the object. The value 0 is reserved for **uninitialized objects** and means that they can be recycled. Abstract classes don't have type identifiers.
 
 From the implementation perspective, it is implemented as a field called `typeid` in all objects of the hierarchy. However, if the program doesn't need type identifiers, then the hierarchy will not have the `typeid` field.
 
@@ -140,14 +152,111 @@ A runtime typecheck if `x` points to an object of type `T` in hierarchy `H` may 
 * if `typeid` is a compact identifier:  
 `H$typeid$xlat[H$typeid[byte(x)-1]] & T$fasttypeid == T$fasttypeid`
 
+The syntax for such check is yet to be determined. For now, let's assume the syntax is `<type>.is(<handle>)`, where `<handle>` is a handle within the `<type>`'s hierarchy.
+
+A runtime typecheck for whether a handle is `null` or points to a given type is also available. If possible, it should be achieved using the same code with an extra check. An example on how it might be implemented on 6502 for a type `T` in hierarchy `H`:
+
+    T.isNullOr: // clear_zero T.isNullOr(byte a)
+        TAY
+        BEQ __exit
+    T.isNullOr: // clear_zero T.is(byte y)
+        LDA H$typeid, Y
+        // if the typeid is compact instead of fast:
+        // TAY
+        // LDA H$typeid$xlat, Y
+        AND #T$fasttypeid
+        CMP #T$fasttypeid
+   __exit:
+        RTS
+
 ## Manual object allocation
 
-TODO
+To mark all objects in a pool as uninitialized, you can call a function called `<poolname>.clear`:
+
+    pool Object objects [7]
+    objects.clear()
+    // this calls Object$clear(objects$offset, objects.size)
+
+To mark all objects in a hierarchy as uninitalized, you can call a function called `<hierarchyname>.clear`:
+
+    Object.clear()
+    // this calls Object$clear(1, Object$count)
+
+To allocate a new object in a pool, call `<poolname>.new(<typename>)`. The given type must be a subtype of the pool element type. One uninitialized object in the pool will be given the correct type identifier and its handle will be returned. If the pool is full, then `null` is returned.
+
+    objects.new(Sprite)
+    // this calls Sprite(Object$new(objects$offset, objects.size, Sprite.typeid))
+
+To delete a new object in a pool, call `<hierarchyname>.delete(<handle>)`. The handle cannot be null.
+
+    Sprite s
+    s = objects.new(Sprite)
+    if s != null {
+        // do things with s
+        Object.delete(s)
+    }
+
+To check if a handle refers to a valid object (as opposed to an uninitialised one), check the value of the `typeid` field.
+
+## Object copying
+
+To check, if a pool can contain a copy of given object, call `<poolname>.fits(<handle>)`. The handle has to be in the same hierarchy.
+
+    objects.fits(h)
+    // calls Sprite.isOrNull(h)
+
+Calling `<poolname>.fits(<typename>)` also works and yields a compile-time constant.
+
+TODO: actual copying.    
 
 ## Virtual method dispatch
 
-TODO
+Classes can have **methods**:
+
+    class Recolourable(HasColour) {
+        void change_colour(self, byte new_colour) {
+            self->colour = new_colour
+        }
+    }
+
+This defines a function `void Recolourable.change_colour(Recolourable Recolourable.change_colour$self, byte Recolourable.change_colour$p1)` which can be called statically and directly and will by treated as a normal function. Unlike a normal function however, methods have a different calling convention:
+
+* all parameters except for the `self` parameter are guaranteed to be passed via global variables
+
+* `self` may be passed in a different way than a parameter to a normal function even if there are no other parameters to the method
+
+The `self` parameter is obligatory.
+
+A subclass is allowed to override a method. Within a hierarchy, all methods with a given name have to have the same return type and use the same parameter types (except for `self`, which is always of type of the class the method was declared in).
+
+If you call the method via `h->change_colour(c)` where `h` is of static type `H`, then the compiler will rewrite it to an appropriate call:
+
+* if `H` contains a definition of `change_colour` and none of its descendants does, the call will be rewritten as `H.change_colour(h, c)`
+
+* if neither the static type of `h` nor its ancestors contains a definition of `change_colour`, a compile-time error occurs ("Method change_colour not defined in H" or similar)
+
+* if neither `H` doesn't contain a definition of `change_colour` nor the narrowest common subclass of ancestors of `H` which contain a definition of `change_colour` do, then a compile-time error occurs ("Ambiguous method change_colour" or similar). This may happen even without calling the method, at the time of class hierarchy analysis.
+
+* otherwise, a call to `HH.change_colour$dynamic(h, c)` is made, where `HH` is the hierarchy of `H`
+
+The `...$dynamic` function does a return dispatch on the compact type identifier of the object pointed to by the handle. It has an identical calling convention as methods and it can therefore ignore the parameters, including the handle itself, and just pass them unchanged to the implementations.
+
+The actual dynamic choice of the implementation of a called method is similar to the static choice, just precomputed into a jumptable.
 
 ## Garbage collection
 
-TODO
+If the program is using garbage collection for a given hierarchy, then all the objects in that hierarchy will be given another field `$marked_for_gc` (for space saving reasons, this field may be a bitmask if compiling without `-Of`) and a method `void $mark_for_gc(self)`, with custom implementation for every class that introduces a new field with a handle to an object in the same hierarchy. But if no class does that, then `$mark_for_gc` is not generated.
+
+The garbage collector is a simple mark-and-sweep.
+
+Let's assume your hierarchy is called `H`. First, you need to unmark all roots:
+
+    H.unmark_all()
+
+Then you need to mark the roots, i.e. the objects that should not be collected:
+
+    H.mark(x)
+
+This sets the `$marked_for_gc` for the given object and if it wasn't marked before, calls `x->$mark_for_gc()` on it. The `$mark_for_gc` method calles `H.mark` on all non-null fields of `x` that refer to objects within this hierarchy. If the handle points to an uninitialized object, then unlike all the other methods, `$mark_for_gc` doesn't cause undefined behaviour, but simply does nothing.
+
+Then you can just call `H.sweep()` to do the actual collection. All unmarked objects have their `typeid` changed to 0 and become therefore unitialized. The marked status of objects after this process is undefined. Calling `H.sweep` without unmarking and marking roots again have lead to undefined behaviour.
