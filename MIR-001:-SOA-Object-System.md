@@ -86,6 +86,8 @@ All fields in the hierarchy have to have unique names. If you want to use a fiel
 
 A class is called a **leaf class** if it's not abstract and it has no descendants. In the example above there are such classes: `RecolourableSprite` and `Background`
 
+_TODO: designing the process of removing unused nodes in a hierarchy_
+
 A hierarchy is called a **singular hierarchy** if it contains only one class. The class in a singular hierarchy is never abstract, even if declared otherwise. The `Point` hierarchy described at the beginning is a singular hierarchy.
 
 Every hierarchy has its own universe. Handles to different universes can have the same numerical value, but they will point to different objects.
@@ -156,16 +158,16 @@ The syntax for such check is yet to be determined. For now, let's assume the syn
 
 A runtime typecheck for whether a handle is `null` or points to a given type is also available. If possible, it should be achieved using the same code with an extra check. An example on how it might be implemented on 6502 for a type `T` in hierarchy `H`:
 
-    T.isNullOr: // clear_zero T.isNullOr(byte a)
+    T.isNullOr: // asm clear_zero T.isNullOr(byte a)
         TAY
         BEQ __exit
-    T.isNullOr: // clear_zero T.is(byte y)
+    T.is:       // asm clear_zero T.is(byte y)
         LDA H$typeid, Y
         // if the typeid is compact instead of fast:
         // TAY
         // LDA H$typeid$xlat, Y
         AND #T$fasttypeid
-        CMP #T$fasttypeid
+        EOR #T$fasttypeid
    __exit:
         RTS
 
@@ -198,6 +200,8 @@ To delete a new object in a pool, call `<hierarchyname>.delete(<handle>)`. The h
 
 To check if a handle refers to a valid object (as opposed to an uninitialised one), check the value of the `typeid` field.
 
+_TODO: decide whether `...$clear` and `...$new` should take start & size or start & end_
+
 ## Object copying
 
 To check, if a pool can contain a copy of given object, call `<poolname>.fits(<handle>)`. The handle has to be in the same hierarchy.
@@ -213,7 +217,7 @@ TODO: actual copying.
 
 Classes can have **methods**:
 
-    class Recolourable(HasColour) {
+    abstract class Recolourable(HasColour) {
         void change_colour(self, byte new_colour) {
             self->colour = new_colour
         }
@@ -227,15 +231,19 @@ This defines a function `void Recolourable.change_colour(Recolourable Recolourab
 
 The `self` parameter is obligatory.
 
+Within an abstract class, a method may be declared abstract:
+
+    void method(self) abstract
+
 A subclass is allowed to override a method. Within a hierarchy, all methods with a given name have to have the same return type and use the same parameter types (except for `self`, which is always of type of the class the method was declared in).
 
 If you call the method via `h->change_colour(c)` where `h` is of static type `H`, then the compiler will rewrite it to an appropriate call:
 
-* if `H` contains a definition of `change_colour` and none of its descendants does, the call will be rewritten as `H.change_colour(h, c)`
+* if `H` contains a non-abstract definition of `change_colour` and none of its descendants does, the call will be rewritten as `H.change_colour(h, c)`
 
-* if neither the static type of `h` nor its ancestors contains a definition of `change_colour`, a compile-time error occurs ("Method change_colour not defined in H" or similar)
+* if neither the static type of `h` nor its ancestors contains a definition (abstract or not) of `change_colour`, a compile-time error occurs ("Method change_colour not defined in H" or similar)
 
-* if neither `H` doesn't contain a definition of `change_colour` nor the narrowest common subclass of ancestors of `H` which contain a definition of `change_colour` do, then a compile-time error occurs ("Ambiguous method change_colour" or similar). This may happen even without calling the method, at the time of class hierarchy analysis.
+* if neither `H` doesn't contain a non-abstract definition of `change_colour` nor the narrowest common subclass of ancestors of `H` which contain a non-abstract definition of `change_colour` do, then a compile-time error occurs ("Ambiguous method change_colour" or similar). This may happen even without calling the method, at the time of class hierarchy analysis.
 
 * otherwise, a call to `HH.change_colour$dynamic(h, c)` is made, where `HH` is the hierarchy of `H`
 
@@ -259,4 +267,9 @@ Then you need to mark the roots, i.e. the objects that should not be collected:
 
 This sets the `$marked_for_gc` for the given object and if it wasn't marked before, calls `x->$mark_for_gc()` on it. The `$mark_for_gc` method calles `H.mark` on all non-null fields of `x` that refer to objects within this hierarchy. If the handle points to an uninitialized object, then unlike all the other methods, `$mark_for_gc` doesn't cause undefined behaviour, but simply does nothing.
 
-Then you can just call `H.sweep()` to do the actual collection. All unmarked objects have their `typeid` changed to 0 and become therefore unitialized. The marked status of objects after this process is undefined. Calling `H.sweep` without unmarking and marking roots again have lead to undefined behaviour.
+You can mark all roots within a pool:
+
+    pool H important_things [10]
+    important_things.mark_all()
+
+After you mark all your roots, you can just call `H.sweep()` to do the actual collection. All unmarked objects have their `typeid` changed to 0 and become therefore uninitialized. The marked status of objects after this process is undefined. Calling `H.sweep` without unmarking and marking roots again leads to undefined behaviour.
