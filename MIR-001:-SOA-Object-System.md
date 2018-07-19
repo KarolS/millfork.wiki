@@ -146,7 +146,7 @@ If the hierarchy needs any kind of identifiers, but doesn't need particularly ei
 
 A hierarchy that uses identifiers can contain maximum of 255 concrete classes. Fast identifiers are more limiting, so they may fail to compile at even lower class counts. This is due to the fact that compact identifiers are consecutive (unless overridden) byte values, starting from 1, while fast identifiers are bitmasks (see: _Near Optimal Hierarchical Encoding of Types_ by A. Krall, J. Vitek & R.N. Horspool, 1997)
 
-A runtime typecheck if `x` points to an object of type `T` in hierarchy `H` may be implemented as follows:
+A runtime typecheck if `x` points to an object of class `T` (abstract or concrete) in hierarchy `H` may be implemented as follows:
 
 * if `typeid` is a fast identifier:  
 `H$typeid[byte(x)-1] & T$fasttypeid == T$fasttypeid`
@@ -156,7 +156,7 @@ A runtime typecheck if `x` points to an object of type `T` in hierarchy `H` may 
 
 The syntax for such check is yet to be determined. For now, let's assume the syntax is `<type>.is(<handle>)`, where `<handle>` is a handle within the `<type>`'s hierarchy.
 
-A runtime typecheck for whether a handle is `null` or points to a given type is also available. If possible, it should be achieved using the same code with an extra check. An example on how it might be implemented on 6502 for a type `T` in hierarchy `H`:
+A runtime typecheck for whether a handle is `null` or points to an object of a given class is also available. If possible, it should be achieved using the same code with an extra check. An example on how it might be implemented on 6502 for a class `T` in hierarchy `H`:
 
     T.isNullOr: // asm clear_zero T.isNullOr(byte a)
         TAY
@@ -168,7 +168,7 @@ A runtime typecheck for whether a handle is `null` or points to a given type is 
         // LDA H$typeid$xlat, Y
         AND #T$fasttypeid
         EOR #T$fasttypeid
-   __exit:
+    __exit:
         RTS
 
 ## Manual object allocation
