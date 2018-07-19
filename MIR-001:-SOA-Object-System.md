@@ -132,7 +132,7 @@ If the hierarchy needs any kind of identifiers, but doesn't need particularly ei
 
 A hierarchy that uses identifiers can contain maximum of 255 concrete classes. Fast identifiers are more limiting, so they may fail to compile at even lower class counts. This is due to the fact that compact identifiers are consecutive byte values, starting from 1 (unless overridden), while fast identifiers are bitmasks (see: _Near Optimal Hierarchical Encoding of Types_ by A. Krall, J. Vitek & R.N. Horspool, 1997)
 
-A runtime typecheck is `x` points to an object of type `T` in hierarchy `H` may be implemented as follows:
+A runtime typecheck if `x` points to an object of type `T` in hierarchy `H` may be implemented as follows:
 
 * if `typeid` is a fast identifier:  
 `H$typeid[byte(x)-1] & T$fasttypeid == T$fasttypeid`
