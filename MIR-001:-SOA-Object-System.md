@@ -53,7 +53,7 @@ You can access the members of the object via the handle using the `->` operator 
 
 ## Class hierarchies
 
-Classes can inherit from each other. This is a `is-a` relationship. A class can inherit from multiple other classes. A class inherits all the fields of its parents. If a class inherits a field via multiple parents, it's inherited only once. A class can be **abstract**. A non-abstract class is called a **concrete class**.
+Classes can inherit from each other. This is an `is-a` relationship. A class can inherit from multiple other classes. A class inherits all the fields of its parents. If a class inherits a field via multiple parents, it's inherited only once. A class can be **abstract**. A non-abstract class is called a **concrete class**.
 
     abstract class Object { }
     abstract class HasPosition(Object) {
@@ -70,22 +70,23 @@ Classes can inherit from each other. This is a `is-a` relationship. A class can 
 
 A graph where all the vertices are classes and all the edges are parent-child relationships is called the class graph. The class graph can be split into one or more connected components. Each of those components is called a class **hierarchy**. Each hierarchy has to have exactly one base class (one class with no superclasses), called a **root class**. In the example above, that class is `Object`. The name of the hierarchy is the same as the name of the root class.
 
-All fields in the hierarchy has to have unique names. If you want to use a field with the same name and the same type in two different unrelated classes, consider creating an abstract class with just that field and inheriting from it.
+All fields in the hierarchy have to have unique names. If you want to use a field with the same name and the same type in two different unrelated classes, consider creating an abstract class with just that field and inheriting from it. If you want to use a field with the same name but a different type, it's not allowed at all.
 
 A class is called a **leaf class** if it's not abstract and it has no descendants. In the example above there are such classes: `RecolourableSprite` and `Background`
 
-A hierarchy is called a **singular hierarchy** if it contains only one class. The class in a singular hierarchy is never abstract, even if declared otherwise.
+A hierarchy is called a **singular hierarchy** if it contains only one class. The class in a singular hierarchy is never abstract, even if declared otherwise. The `Point` hierarchy described at the beginning is a singular hierarchy.
 
 Every hierarchy has its own universe. Handles to different universes can have the same numerical value, but they will point to different objects.
 
     Object o
     Sprite s
+    Point p
     o == p // won't compile, different hierarchies
     byte(o) == byte(p) // will compile, but it's quite meaningless
     o == s // will compile
     o = s  // will compile, Sprite is a subclass of Object
     s = o  // won't compile, Object is not a subclass of Sprite
-    s = Sprite(o) // will compile, but may give wrong results is o doesn't point to a sprite
+    s = Sprite(o) // will compile, but may cause problems later if o doesn't point to a sprite
 
 If a pool contains objects of a non-leaf class, then it needs to account for fields of all possible objects:
 
@@ -102,27 +103,27 @@ The compiler tries to order the pools in the universe so that the field arrays a
 
 Each object may have a **type identifier**. A type identifier is an 8-bit number that identifies the actual runtime class of the object. The value 0 is reserved for uninitialized objects and means that they can be recycled. Abstract classes don't have type identifiers.
 
-From the implementation perspective, it is implemented as a field called `typeid` in all objects of the hierarchy. However, if the program doesn't use them, the hierarchy will not have the `typeid` field.
+From the implementation perspective, it is implemented as a field called `typeid` in all objects of the hierarchy. However, if the program doesn't need type identifiers, then the hierarchy will not have the `typeid` field.
 
-(The type of the `typeid` field that, or an hierarchy-specific opaque 8-bit type)
+(The type of the `typeid` field is going to be either `byte`, or a hierarchy-specific opaque 8-bit type)
 
 There are two types of type identifiers: **compact identifiers** and **fast identifiers**.
 
 Compact identifiers are required if:
 
- * the program is using dynamic dispatch for this hierachy
+ * the program is using dynamic dispatch for this hierarchy
  
  * a class in this hierarchy has its type identifier overridden by the programmer: `class Thing @1 { }`
 
 Fast identifiers are required if:
 
- * the program is using runtime type checks for this hierachy
+ * the program is using runtime type checks for this hierarchy
 
 Any identifiers are required if:
 
-* the program is using the `typeid` field explicitly for this hierachy
+* the program is using the `typeid` field explicitly for this hierarchy
 
-* the program is using object allocation mechanism for this hierachy (described later)
+* the program is using object allocation mechanism for this hierarchy(described later)
 
 Note that a non-singular hierarchy doesn't necessarily need identifiers.
 
