@@ -86,7 +86,11 @@ All fields in the hierarchy have to have unique names. If you want to use a fiel
 
 A class is called a **leaf class** if it's not abstract and it has no descendants. In the example above there are such classes: `RecolourableSprite` and `Background`
 
-_TODO: designing the process of removing unused nodes in a hierarchy_
+Before further processing, the hierarchy is trimmed:
+
+* all unused leaf classes are removed, all runtime type checks for those classes are stubbed to always fail
+
+* all abstract classes with exactly one child are merged with it, all runtime type checks for those classes are changed to check for the child
 
 A hierarchy is called a **singular hierarchy** if it contains only one class. The class in a singular hierarchy is never abstract, even if declared otherwise. The `Point` hierarchy described at the beginning is a singular hierarchy.
 
@@ -202,17 +206,6 @@ To check if a handle refers to a valid object (as opposed to an uninitialised on
 
 _TODO: decide whether `...$clear` and `...$new` should take start & size or start & end_
 
-## Object copying
-
-To check, if a pool can contain a copy of given object, call `<poolname>.fits(<handle>)`. The handle has to be in the same hierarchy.
-
-    objects.fits(h)
-    // calls Sprite.isOrNull(h)
-
-Calling `<poolname>.fits(<typename>)` also works and yields a compile-time constant.
-
-TODO: actual copying.    
-
 ## Virtual method dispatch
 
 Classes can have **methods**:
@@ -250,6 +243,36 @@ If you call the method via `h->change_colour(c)` where `h` is of static type `H`
 The `...$dynamic` function does a return dispatch on the compact type identifier of the object pointed to by the handle. It has an identical calling convention as methods and it can therefore ignore the parameters, including the handle itself, and just pass them unchanged to the implementations.
 
 The actual dynamic choice of the implementation of a called method is similar to the static choice, just precomputed into a jumptable.
+
+## Object copying
+
+To check, if a pool can contain a copy of given object, call `<poolname>.can_contain(<handle>)`. The handle has to be in the same hierarchy.
+
+    objects.can_contain(h)
+    // calls Sprite.isOrNull(h)
+
+Calling `<poolname>.can_contain(<typename>)` also works and yields a compile-time constant.
+
+Copy is implemented as automatically generated method:
+
+    h->copy_into(objects[0])
+    // alternative potential syntax:
+    objects[0] := h
+
+
+This method should use a different calling convention than other methods to ensure that it is reentrant. For example on 6502, it can use the X and Y registers for each handle. 
+
+If the source handle points to an uninitialized object, then unlike all the other methods, `copy_into` doesn't cause undefined behaviour, but simply does nothing. In contrast, copying involving a null handle causes undefined behaviour.
+
+If not compiling for speed, the compiler may generate only one copy method implementation per field combination used by pools. If the pool of the source handle can be determined statically, then such method is used:
+
+    h := objects[2]
+    // compiles to
+    H$copy0(objects$offset + 2, h)
+
+If not, then another method is called that checks statically for the field combination of a given pool and uses a jumptable to pick the implementation.
+
+If compiling for speed, the compiler may generate normal virtual methods for every class with a new field, just with a different calling convention.
 
 ## Garbage collection
 
