@@ -1,4 +1,4 @@
-The following table shows which features are implemented for which CPU architecture. The table may contain mistakes.
+The following table shows which features are implemented for which CPU architecture.
 
 feature | 6502 | Z80
 --|--|--
