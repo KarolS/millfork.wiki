@@ -22,6 +22,8 @@ other features       | ✔️ | ✔️
 
 #### Further remarks
 
+* Implemented features may require a zeropage register on 6502 targets.
+
 * 65816 code is quite suboptimal. If you're targeting a 65816 machine only, consider using something else for the time being.
 
 * Intel 8080 and Gameboy support added right now would mean no support for stack variables.
