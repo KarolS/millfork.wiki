@@ -28,4 +28,4 @@ other features       | ✔️ | ✔️
 
 * Intel 8080 and Gameboy support added right now would mean no support for stack variables.
 
-* CPU's from the 6800 and 8086 families can be added in the future.
+* CPU's from the 6800 and 8086 families might be added in the future.
