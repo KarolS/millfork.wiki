@@ -10,6 +10,7 @@ feature | 6502 | Z80
 `>>'`, `>>'=`        | ✔️ | ❌
 signed comparisons   | ⚠️ | ❌
 return dispatch      | ✔️ | ❌
+assembly             | ✳️<sup>1</sup> | 🚧<sup>2</sup>
 other features       | ✔️ | ✔️
 
 ##### Legend:
@@ -17,8 +18,17 @@ other features       | ✔️ | ✔️
 ✔️ – implemented  
 📺 – implemented only for subarchitectures that support it natively  
 🐌 – implemented, but suboptimal  
+✳️ – implemented fully for the base architecture, but partially for extensions  
+🚧 – partially implemented  
 ⚠️ – implemented, but incorrectly  
 ❌ – not implemented yet  
+
+##### Notes:
+
+1. All 6502, 65SC02 and 65CE02 instructions are supported.  65C02 bit setting/testing instructions, some HuC6280 instructions and some 65816 instructions and addressing modes are not supported.
+
+2. Bit setting/testing instructions and few other instructions are not supported.
+
 
 #### Further remarks
 
