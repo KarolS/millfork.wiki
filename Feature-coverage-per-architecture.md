@@ -2,14 +2,12 @@ The following table shows which features are implemented for which CPU architect
 
 feature | 6502 | Z80
 --|--|--
-`+'`, `-'`, `+'=`, `-'=`    | 📺 | ✔️
-`*`, `*=`            | ✔️ | 🐌
-`*'`, `*'=`          | 📺 | ❌
-`<<'`, `<<'=`        | 📺 | ❌
-`>>'`, `>>'=`        | ✔️ | ❌
-signed comparisons   | ⚠️ | ❌
-assembly             | ✳️<sup>1</sup> | 🚧<sup>2</sup>
-other features       | ✔️ | ✔️
+`*`, `*=`               | ✔️ | 🐌
+`>>'`, `>>'=`           | ✔️ | ❌
+other decimal operators | 📺 | ✔️
+signed comparisons      | ⚠️ | ❌
+assembly                | ✳️<sup>1</sup> | 🚧<sup>2</sup>
+other features          | ✔️ | ✔️
 
 ##### Legend:
 
