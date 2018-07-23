@@ -5,11 +5,9 @@ feature | 6502 | Z80
 `+'`, `-'`, `+'=`, `-'=`    | 📺 | ✔️
 `*`, `*=`            | ✔️ | 🐌
 `*'`, `*'=`          | 📺 | ❌
-`>>>>`               | ✔️ | ❌
 `<<'`, `<<'=`        | 📺 | ❌
 `>>'`, `>>'=`        | ✔️ | ❌
 signed comparisons   | ⚠️ | ❌
-return dispatch      | ✔️ | ❌
 assembly             | ✳️<sup>1</sup> | 🚧<sup>2</sup>
 other features       | ✔️ | ✔️
 
