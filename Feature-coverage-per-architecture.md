@@ -3,9 +3,9 @@ The following table shows which features are implemented for which CPU architect
 feature | 6502 | Z80 | 8080<sup>1</sup> | LR35902<sup>1</sup>
 --|--|--|--|--
 `*`, `*=`               | ✔️ | 🐌 | 🐌 | 🐌
-`-'`, `-'=`             | 📺 | ✔️ | ❌ | ✔️
+`-'`, `-'=`             | 📺 | ✔️ | ❌ | 🚧
 `>>'`, `>>'=`           | ✔️ | ❌ | ❌ | ❌
-other decimal operators | 📺 | ✔️ | ✔️ | ✔️
+other decimal operators | 📺 | ✔️ | ✔️ | 🚧
 signed comparisons      | ⚠️ | ❌ | ❌ | ❌
 stack variables         | ✔️ | ✔️ | ❌ | ❌
 assembly                | ✳️<sup>2</sup> | ✔️ | ✔️<sup>3</sup> | 🚧<sup>3</sup>
