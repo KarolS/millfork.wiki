@@ -1,13 +1,15 @@
 The following table shows which features are implemented for which CPU architecture.
 
-feature | 6502 | Z80
---|--|--
-`*`, `*=`               | ✔️ | 🐌
-`>>'`, `>>'=`           | ✔️ | ❌
-other decimal operators | 📺 | ✔️
-signed comparisons      | ⚠️ | ❌
-assembly                | ✳️<sup>1</sup> | ✔️
-other features          | ✔️ | ✔️
+feature | 6502 | Z80 | 8080<sup>1</sup> | LR35902<sup>1</sup>
+--|--|--|--|--
+`*`, `*=`               | ✔️ | 🐌 | 🐌 | 🐌
+`-'`, `-'=`             | 📺 | ✔️ | ❌ | ✔️
+`>>'`, `>>'=`           | ✔️ | ❌ | ❌ | ❌
+other decimal operators | 📺 | ✔️ | ✔️ | ✔️
+signed comparisons      | ⚠️ | ❌ | ❌ | ❌
+stack variables         | ✔️ | ✔️ | ❌ | ❌
+assembly                | ✳️<sup>2</sup> | ✔️ | ✔️<sup>3</sup> | 🚧<sup>3</sup>
+other features          | ✔️ | ✔️ | 🚧 | 🚧
 
 ##### Legend:
 
@@ -21,9 +23,11 @@ other features          | ✔️ | ✔️
 
 ##### Notes:
 
-1. All 6502, 65SC02 and 65CE02 instructions are supported.  65C02 bit setting/testing instructions, some HuC6280 instructions and some 65816 instructions and addressing modes are not supported.
+1. Platform support under construction. Unavailable for the end users.
 
-2. Bit setting/testing instructions and few other instructions are not supported.
+2. All 6502, 65SC02 and 65CE02 instructions are supported.  65C02 bit setting/testing instructions, some HuC6280 instructions and some 65816 instructions and addressing modes are not supported.
+
+3. Zilog syntax only
 
 
 #### Further remarks
