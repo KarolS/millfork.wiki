@@ -6,7 +6,7 @@ feature | 6502 | Z80
 `>>'`, `>>'=`           | ✔️ | ❌
 other decimal operators | 📺 | ✔️
 signed comparisons      | ⚠️ | ❌
-assembly                | ✳️<sup>1</sup> | 🚧<sup>2</sup>
+assembly                | ✳️<sup>1</sup> | ✔️
 other features          | ✔️ | ✔️
 
 ##### Legend:
