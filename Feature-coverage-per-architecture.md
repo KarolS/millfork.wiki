@@ -3,12 +3,12 @@ The following table shows which features are implemented for which CPU architect
 feature | 6502 | 65816 | Z80 | 8080<sup>1</sup> | LR35902<sup>1</sup>
 --|--|--|--|--|--
 `*`, `*=`               | ✔️ | ✔️ | 🐌 | 🐌 | 🐌
-`-'`, `-'=`             | 📺<sup>2</sup> | ✔️ | ✔️ | ❌<sup>3</sup> | 🚧
+`-'`, `-'=`             | 📺<sup>2</sup> | ✔️ | ✔️ | ❌<sup>3</sup> | ✔️
 `>>'`, `>>'=`           | ✔️ | ✔️ | ❌ | ❌ | ❌
-other decimal operators | 📺<sup>2</sup> | ✔️ | ✔️ | ✔️ | 🚧
+other decimal operators | 📺<sup>2</sup> | ✔️ | ✔️ | ✔️ | ✔️
 signed comparisons      | ⚠️ | ⚠️ | ❌ | ❌ | ❌<sup>3</sup>
-stack variables         | ✔️ | ✔️ | ✔️ | ❌ | ❌
-assembly                | ✳️<sup>4</sup> | 🚧 | ✔️ | ✔️<sup>5</sup> | 🚧<sup>5</sup>
+stack variables         | ✔️ | ✔️ | ✔️ | 🐌 | 🐌
+assembly                | ✳️<sup>4</sup> | 🚧 | ✔️ | ✔️<sup>5</sup> | ✔️<sup>5</sup>
 other features          | ✔️ | 🐌<sup>6</sup> | ✔️ | 🚧 | 🚧
 
 ##### Legend:
@@ -23,7 +23,7 @@ other features          | ✔️ | 🐌<sup>6</sup> | ✔️ | 🚧 | 🚧
 
 ##### Notes:
 
-1. Platform support under construction. Unavailable for the end users.
+1. Platform support under construction. No optimizations available.
 
 2. Not available on Ricoh processors due to the lack of hardware support.
 
