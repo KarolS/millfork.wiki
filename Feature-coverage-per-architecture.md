@@ -8,7 +8,7 @@ feature | 6502 | 65816 | Z80 | 8080 | LR35902
 other decimal operators | 📺<sup>1</sup> | ✔️ | ✔️ | ✔️ | ✔️
 signed comparisons      | ⚠️ | ⚠️ | ❌ | ❌ | ❌<sup>2</sup>
 stack variables         | ✔️ | ✔️ | ✔️ | 🐌 | 🐌
-assembly                | ✳️<sup>3</sup> | 🚧 | ✔️ | ✔️<sup>4</sup> | ✔️<sup>4</sup>
+assembly                | ✳️<sup>3</sup> | 🚧 | ✔️ | ✔️<sup>4</sup> | 🚧<sup>4</sup>
 other features          | ✔️ | 🐌 | ✔️ | 🚧 | 🚧
 optimization            | ✔️ | 🚧<sup>5</sup> | 🚧 | ❌ | ❌
 
