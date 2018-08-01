@@ -3,7 +3,7 @@ The following table shows which features are implemented for which CPU architect
 feature | 6502 | 65816 | Z80 | 8080 | LR35902
 --|--|--|--|--|--
 `*`, `*=`               | ✔️ | ✔️ | 🐌 | 🐌 | 🐌
-`>>'`, `>>'=`           | ✔️ | ✔️ | ❌ | ❌ | ❌
+`>>'`, `>>'=`           | ✔️ | ✔️ | ✔️ | ✔️ | ✔️
 other decimal operators | 📺<sup>1</sup> | ✔️ | ✔️ | ✔️ | ✔️
 signed comparisons      | ⚠️ | ⚠️ | ❌ | ❌ | ❌<sup>2</sup>
 stack variables         | ✔️ | ✔️ | ✔️ | 🐌 | 🐌
