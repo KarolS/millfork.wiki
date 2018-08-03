@@ -3,11 +3,9 @@ The following table shows which features are implemented for which CPU architect
 feature | 6502 | 65816 | Z80 | 8080 | LR35902
 --|--|--|--|--|--
 `*`, `*=`               | ✔️ | ✔️ | 🐌 | 🐌 | 🐌
-`>>'`, `>>'=`           | ✔️ | ✔️ | ✔️ | ✔️ | ✔️
-other decimal operators | 📺<sup>1</sup> | ✔️ | ✔️ | ✔️ | ✔️
-signed comparisons      | ⚠️ | ⚠️ | ❌ | ❌ | ❌<sup>2</sup>
+signed comparisons      | ⚠️ | ⚠️ | ❌ | ❌ | ❌<sup>1</sup>
 stack variables         | ✔️ | ✔️ | ✔️ | 🐌 | 🐌
-assembly                | ✳️<sup>3</sup> | 🚧 | ✔️ | ✔️<sup>4</sup> | 🚧<sup>4</sup>
+assembly                | ✳️<sup>2</sup> | 🚧<sup>3</sup> | ✔️ | ✔️ | 🚧<sup>4</sup>
 other features          | ✔️ | 🐌 | ✔️ | ✔️ | ✔️
 optimization            | ✔️ | 🚧<sup>5</sup> | 🚧 | 🚧 | 🚧
 
@@ -23,13 +21,13 @@ optimization            | ✔️ | 🚧<sup>5</sup> | 🚧 | 🚧 | 🚧
 
 ##### Notes:
 
-1. Not available on Ricoh processors due to the lack of hardware support.
+1. No hardware support.
 
-2. No hardware support.
+2. All 6502, 65SC02 and 65CE02 instructions are supported.  65C02 bit setting/testing instructions and some HuC6280 instructions are not supported.
 
-3. All 6502, 65SC02 and 65CE02 instructions are supported.  65C02 bit setting/testing instructions, some HuC6280 instructions and some 65816 instructions and addressing modes are not supported.
+3. Some instructions and addressing modes are not supported.
 
-4. Zilog syntax only. Instructions with `($FF00+d)` addressing are not supported yet
+4. Instructions with `($FF00+d)` addressing are not supported yet
 
 5. Optimized for the processor in the emulation mode used as an accelerator for a 6502-based system. Doesn't utilize its full capabilities in the native mode.
 
