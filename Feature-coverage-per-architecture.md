@@ -7,7 +7,7 @@ signed comparisons        | ✔️ | ✔️ | ✔️ | ⚠️<sup>1</sup> | ⚠�
 stack variables           | ✔️ | ✔️ | ✔️ | 🐌 | 🐌
 assembly                  | ✳️<sup>2</sup> | 🚧<sup>3</sup> | ✔️ | ✔️ | 🚧<sup>4</sup>
 other features            | ✔️ | 🐌 | ✔️ | ✔️ | ✔️
-optimization              | ✔️ | 🚧<sup>5</sup> | 🚧 | 🚧 | 🚧
+optimization              | ✔️ | 🚧<sup>5</sup> | ✔️ | 🚧 | 🚧
 assembly syntax colouring | ✔️ | 🚧<sup>5</sup> | ❌ | ❌ | ❌
 
 ##### Legend:
