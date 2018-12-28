@@ -4,6 +4,8 @@ In order to not tie the project to Github, all the documentation is available in
 
 * [[Feature coverage per architecture]]
 
+* [Benchmarks](https://github.com/KarolS/millfork-benchmarks)
+
 ## Development plans
 
 The MIR's (Millfork Improvement Roadmaps) are informal previews what the future versions of Millfork may look like:
