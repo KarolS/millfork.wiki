@@ -6,6 +6,12 @@ In order to not tie the project to Github, all the documentation is available in
 
 * [Benchmarks](https://github.com/KarolS/millfork-benchmarks)
 
+## Projects using Millfork
+
+#### Video games
+
+* [Space Poker](https://github.com/KarolS/spacepoker), a simple game made for the [2018 Reset C64 Craptastic 4KB Game Competition](http://www.ausretrogamer.com/2018-reset-c64-craptastic-4kb-game-competition-results/)
+
 ## Development plans
 
 The MIR's (Millfork Improvement Roadmaps) are informal previews what the future versions of Millfork may look like:
