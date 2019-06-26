@@ -4,6 +4,8 @@ In order to not tie the project to Github, all the documentation is available in
 
 * [[Feature coverage per architecture]]
 
+* [[Library feature coverage per platform]]
+
 * [Benchmarks](https://github.com/KarolS/millfork-benchmarks)
 
 ## Projects using Millfork
