@@ -1,4 +1,5 @@
-In order to not tie the project to Github, all the documentation is available in the docs directory, or as a page automatically generated from the docs directory: https://karols.github.io/millfork/ This wiki is used mostly as a notepad for the status of the project at the current moment.
+In order to not tie the project to Github, all the documentation is available in the docs directory, or as a page automatically generated from the docs directory: https://karols.github.io/millfork/ and https://millfork.readthedocs.io  
+This wiki is used mostly as a notepad for the status of the project at the current moment.
 
 ## Development progress
 
