@@ -15,6 +15,8 @@ This wiki is used mostly as a notepad for the status of the project at the curre
 
 * [Space Poker](https://github.com/KarolS/spacepoker), a simple game made for the [2018 Reset C64 Craptastic 4KB Game Competition](http://www.ausretrogamer.com/2018-reset-c64-craptastic-4kb-game-competition-results/)
 
+* [Alien Rescue](https://monstersgoboom.itch.io/alien-rescue), a platform game designed to run on the original Pacman arcade machines.
+
 ## Development plans
 
 The MIR's (Millfork Improvement Roadmaps) are informal previews what the future versions of Millfork may look like:
