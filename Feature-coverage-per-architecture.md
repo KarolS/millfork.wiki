@@ -5,10 +5,10 @@ feature | 6502 | 65816 | Z80 | 8080 | LR35902 | 8086
 `*`, `*=`                 | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | 🐌
 signed comparisons        | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | 🐌
 stack variables           | ✔️ | ✔️ | ✔️ | 🐌 | 🐌 | ✔️
-assembly                  | ✳️<sup>2</sup> | 🚧<sup>3</sup> | ✔️ | ✔️ | 🚧<sup>4</sup> | ❌
+assembly                  | ✳️<sup>2</sup> | 🚧<sup>3</sup> | ✔️ | ✔️ | ✔️ | ❌
 other features            | ✔️ | 🐌 | ✔️ | ✔️ | ✔️ | 🚧
-optimization              | ✔️ | 🚧<sup>5</sup> | ✔️ | 🚧<sup>6</sup> | 🚧<sup>6</sup> | ❌
-assembly syntax colouring | ✔️ | 🚧<sup>5</sup> | ❌ | ❌ | ❌ | ❌
+optimization              | ✔️ | 🚧<sup>4</sup> | ✔️ | 🚧<sup>5</sup> | 🚧<sup>5</sup> | ❌
+assembly syntax colouring | ✔️ | 🚧<sup>4</sup> | ❌ | ❌ | ❌ | ❌
 
 ##### Legend:
 
@@ -28,11 +28,9 @@ assembly syntax colouring | ✔️ | 🚧<sup>5</sup> | ❌ | ❌ | ❌ | ❌
 
 3. Some instructions and addressing modes are not supported.
 
-4. Instructions with `($FF00+d)` addressing are not supported yet
+4. Optimized for the processor in the emulation mode used as an accelerator for a 6502-based system. Doesn't utilize its full capabilities in the native mode.
 
-5. Optimized for the processor in the emulation mode used as an accelerator for a 6502-based system. Doesn't utilize its full capabilities in the native mode.
-
-6. Major missing optimization is elision of stack variables.
+5. Major missing optimization is elision of stack variables.
 
 #### Further remarks
 
