@@ -50,16 +50,16 @@ joystick support    | ❌          | ❌ | ❌ | ❌ | ➖
 ### Consoles
 
 
-feature            | NES | Game Boy | Atari 2600
--------------------|-----|----------|---------
-`putchar`           | ❌ | ❌      | ❌
-`readkey`           | ❌ | ➖      | ❌
-`readline`          | ❌ | ➖      | ❌
-`bell`              | ❌ | ❌      | ❌
-`set_bg_color`      | ❌ | ❌      | ❌
-`set_border`        | ➖ | ➖      | ➖
-hardware randomness | ❌ | ❌      | ❌
-joystick support    | ✔️ | ✔️      | ❌
+feature            | NES | Game Boy | Atari 2600 | Atari Lynx
+-------------------|-----|----------|------------|-----------
+`putchar`           | ❌ | ❌      | ❌         | ❌
+`readkey`           | ❌ | ➖      | ❌         | ➖
+`readline`          | ❌ | ➖      | ❌         | ➖
+`bell`              | ❌ | ❌      | ❌         | ❌
+`set_bg_color`      | ❌ | ❌      | ❌         | ❌
+`set_border`        | ➖ | ➖      | ➖         | ➖
+hardware randomness | ❌ | ❌      | ❌         | ❌
+joystick support    | ✔️ | ✔️      | ❌         | ✔️
 
 
 
