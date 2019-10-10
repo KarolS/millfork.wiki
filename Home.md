@@ -17,6 +17,10 @@ This wiki is used mostly as a notepad for the status of the project at the curre
 
 * [Alien Rescue](https://monstersgoboom.itch.io/alien-rescue), a platform game designed to run on the original Pacman arcade machines.
 
+## Extra tools
+
+* [Visual Code plugin for Commander X16 development](https://marketplace.visualstudio.com/items?itemName=Ambze05.mfkcomx16) (but you can use it for other platforms too)
+
 ## Development plans
 
 The MIR's (Millfork Improvement Roadmaps) are informal previews what the future versions of Millfork may look like:
