@@ -13,8 +13,8 @@ The following table shows which library features are implemented for which targe
 feature             | C64            | C16/Plus4       | C128           |VIC20| PET           |Atari|Apple 2|BBC Micro
 --------------------|----------------|-----------------|----------------|-----|---------------|-----|-------|------
 `putchar`           | ✔️             | ✔️             | ✔️             | ✔️ | ⚠️<sup>1</sup> | ✔️ | ✔️   | ✔️ 
-`readkey`           | ✔️             | ✔️             | ✔️             | ✔️ | ❌             | ✔️ | ❌   | ❌ 
-`readline`          | ✔️<sup>2</sup> | ✔️<sup>2</sup> | ❌             | ❌ | ❌             | ❌ | ❌   | ❌ 
+`readkey`           | ✔️             | ✔️             | ✔️             | ✔️ | ✔️             | ✔️ | ✔️   | ❌ 
+`readline`          | ✔️<sup>2</sup> | ✔️<sup>2</sup> | ❌             | ❌ | ❌             | ❌ | ✔️   | ❌ 
 `bell`              | ❌             | ❌             | ❌             | ❌ | ❌             | ❌ | ✔️   | ❌ 
 `set_bg_color`      | ✔️             | ✔️             | ✔️             | ✔️ | ➖             | ❌ | ❌   | ❌ 
 `set_border`        | ✔️             | ✔️             | ✔️             | ✔️ | ➖             | ❌ | ➖   | ➖ 
