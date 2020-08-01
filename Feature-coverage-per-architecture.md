@@ -1,14 +1,14 @@
 The following table shows which features are implemented for which CPU architecture.
 
-feature | 6502 | 65816 | Z80 | 8080 | LR35902 | 8086
+feature | 6502 | 65816 | Z80 | 8080 | LR35902 | 8086 | 6809
 --|--|--|--|--|--|--
-`*`, `*=`                 | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | 🐌
-signed comparisons        | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | 🐌
-stack variables           | ✔️ | ✔️ | ✔️ | 🐌 | 🐌 | ✔️
-assembly                  | ✳️<sup>2</sup> | 🚧<sup>3</sup> | ✔️ | ✔️ | ✔️ | ❌
-other features            | ✔️ | 🐌 | ✔️ | ✔️ | ✔️ | 🚧
-optimization              | ✔️ | 🚧<sup>4</sup> | ✔️ | 🚧<sup>5</sup> | 🚧<sup>5</sup> | ❌
-assembly syntax colouring | ✔️ | 🚧<sup>4</sup> | ❌ | ❌ | ❌ | ❌
+`*`, `*=`                 | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | 🐌 | ✔️
+signed comparisons        | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | 🐌 | ✔️
+stack variables           | ✔️ | ✔️ | ✔️ | 🐌 | 🐌 | ✔️ | ✔️
+assembly                  | ✳️<sup>2</sup> | 🚧<sup>3</sup> | ✔️ | ✔️ | ✔️ | ❌ | ✔️
+other features            | ✔️ | 🐌 | ✔️ | ✔️ | ✔️ | 🚧 | ✔️
+optimization              | ✔️ | 🚧<sup>4</sup> | ✔️ | 🚧<sup>5</sup> | 🚧<sup>5</sup> | ❌ | ❌
+assembly syntax colouring | ✔️ | 🚧<sup>4</sup> | ❌ | ❌ | ❌ | ❌ | ❌
 
 ##### Legend:
 
