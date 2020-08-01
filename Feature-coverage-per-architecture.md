@@ -1,7 +1,7 @@
 The following table shows which features are implemented for which CPU architecture.
 
 feature | 6502 | 65816 | Z80 | 8080 | LR35902 | 8086 | 6809
---|--|--|--|--|--|--
+--|--|--|--|--|--|--|--
 `*`, `*=`                 | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | 🐌 | ✔️
 signed comparisons        | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | 🐌 | ✔️
 stack variables           | ✔️ | ✔️ | ✔️ | 🐌 | 🐌 | ✔️ | ✔️
