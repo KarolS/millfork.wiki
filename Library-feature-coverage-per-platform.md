@@ -32,16 +32,16 @@ joystick support    | ✔️             | ❌             | ✔️             
 
 ### 8080/Z80/6809 computers
 
-feature             | ZX Spectrum |PC-88|CPC |MSX | Tandy CoCo |CP/M
---------------------|-------------|-----|----|----|------------|----
-`putchar`           | ✔️          | ✔️ | ✔️ | ✔️ |✔️         | ✔️
-`readkey`           | ✔️          | ✔️ | ✔️ | ❌ |✔️         | ❌
-`readline`          | ✔️          | ✔️ | ✔️ | ✔️ |❌         | ✔️
-`bell`              | ✔️          | ❌ | ❌ | ❌ |❌         | ➖
-`set_bg_color`      | ❌          | ❌ | ❌ | ❌ |➖         | ➖
-`set_border`        | ✔️          | ➖ | ❌ | ❌ |➖         | ➖
-hardware randomness | ✔️          | ✔️ | ✔️ | ✔️ |❌         | ⭐️<sup>1</sup>
-joystick support    | ❌          | ❌ | ❌ | ❌ |❌         | ➖
+feature             | ZX Spectrum |PC-88|CPC |MSX | TRS-80 | Tandy CoCo | Z1013 |CP/M
+--------------------|-------------|-----|----|----|--------|------------|-------|----
+`putchar`           | ✔️          | ✔️ | ✔️ | ✔️ |✔️     | ✔️         | ✔️   | ✔️
+`readkey`           | ✔️          | ✔️ | ✔️ | ❌ |✔️     | ✔️         | ✔️   | ❌
+`readline`          | ✔️          | ✔️ | ✔️ | ✔️ |✔️     | ❌         | ✔️   | ✔️
+`bell`              | ✔️          | ❌ | ❌ | ❌ |❌     | ❌         | ➖   | ➖
+`set_bg_color`      | ❌          | ❌ | ❌ | ❌ |➖     | ➖         | ➖   | ➖
+`set_border`        | ✔️          | ➖ | ❌ | ❌ |➖     | ❌         | ➖   | ➖
+hardware randomness | ✔️          | ✔️ | ✔️ | ✔️ |✔️     | ❌         | ✔️   | ⭐️<sup>1</sup>
+joystick support    | ❌          | ❌ | ❌ | ❌ |❌     | ❌         | ❌   | ➖
 
 ##### Notes:
 
