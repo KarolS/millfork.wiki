@@ -7,7 +7,7 @@ signed comparisons        | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | 🐌 | 
 stack variables           | ✔️ | ✔️ | ✔️ | 🐌 | 🐌 | ✔️ | ✔️
 assembly                  | ✳️<sup>2</sup> | 🚧<sup>3</sup> | ✔️ | ✔️ | ✔️ | ❌ | ✔️
 other features            | ✔️ | 🐌 | ✔️ | ✔️ | ✔️ | 🚧 | ✔️
-optimization              | ✔️ | 🚧<sup>4</sup> | ✔️ | 🚧<sup>5</sup> | 🚧<sup>5</sup> | ❌ | ❌
+optimization              | ✔️ | 🚧<sup>4</sup> | ✔️ | 🚧<sup>5</sup> | 🚧<sup>5</sup> | ❌ | 🚧
 assembly syntax colouring | ✔️ | 🚧<sup>4</sup> | ❌ | ❌ | ❌ | ❌ | ❌
 
 ##### Legend:
@@ -39,5 +39,3 @@ assembly syntax colouring | ✔️ | 🚧<sup>4</sup> | ❌ | ❌ | ❌ | ❌ | 
 * 65816 code is quite suboptimal. If you're targeting a 65816 machine only, consider using something else for the time being.
 
 * 8086 code is simply a dumb translation from 8080 and is therefore very, very suboptimal. If you're targeting a 8086 machine only, consider using something else for the time being.
-
-* CPU's from the 6809 family might be added in the future.
