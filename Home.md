@@ -13,6 +13,8 @@ This wiki is used mostly as a notepad for the status of the project at the curre
 
 * [Benchmarks](https://github.com/KarolS/millfork-benchmarks)
 
+* [Polls about the future developments](https://github.com/KarolS/millfork/discussions/categories/proposals-for-0-4)
+
 ## Projects using Millfork
 
 #### Video games
